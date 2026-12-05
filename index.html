@@ -176,7 +176,7 @@
   img, video { display: block; max-width: 100%; }
   a { color: inherit; }
   h1, h2, h3 { margin: 0; color: var(--ink); font-weight: 700; letter-spacing: .01em; text-wrap: balance; word-break: auto-phrase; }
-  .num, .stats b, .plan .price b, .tile .big { font-weight: 800; }
+  .num, .plan .price b { font-weight: 800; }
   p { margin: 0; text-wrap: pretty; word-break: auto-phrase; }
   .wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
   .num { font-variant-numeric: tabular-nums; }
@@ -288,15 +288,6 @@
     .float.f1 { left: 0; bottom: 24px; } .float.f2 { display: none; } .float { padding: 8px 12px; }
   }
 
-  /* 約束の帯（旧・数字の帯） */
-  .stats { border-top: 3px solid var(--accent); border-bottom: 1px solid var(--line); background: var(--card); }
-  .stats ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 auto; padding: 0; list-style: none; }
-  .stats li { padding: 32px 24px; }
-  .stats li + li { box-shadow: -1px 0 0 var(--line); }
-  .stats b { display: block; font-size: 36px; line-height: 40px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
-  .stats b small { font-size: 16px; margin-left: 4px; color: var(--accent); letter-spacing: 0; }
-  .stats span { display: block; margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--muted); word-break: auto-phrase; text-wrap: balance; }
-  @media (max-width: 900px) { .stats ul { grid-template-columns: 1fr 1fr; } .stats li { padding: 24px 16px; } .stats li:nth-child(3) { box-shadow: 0 -1px 0 var(--line); } .stats li:nth-child(4) { box-shadow: -1px 0 0 var(--line), 0 -1px 0 var(--line); } .stats b { font-size: 30px; line-height: 36px; } }
 
   /* セクション共通 */
   section { scroll-margin-top: 96px; }
@@ -310,20 +301,6 @@
   @media (max-width: 900px) { .s { padding: 64px 0; } .sh { margin-bottom: 32px; } .sh h2 { font-size: 24px; line-height: 1.5; } }
   .center-cta { text-align: center; margin-top: 40px; }
 
-  /* 悩み → 解決 */
-  .ps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
-  .ps .col { border-radius: 24px; padding: 40px; }
-  .ps .before { background: var(--card); border: 1px solid var(--line); }
-  .ps .after { background: var(--deep); color: #C9D2E3; }
-  .ps h3 { font-size: 18px; line-height: 28px; margin-bottom: 24px; }
-  .ps .after h3 { color: #fff; }
-  .ps ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; }
-  .ps li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; }
-  .ps li i { font-size: 20px; line-height: 28px; }
-  .ps .before li { color: var(--muted); } .ps .before i { color: #A3ABBA; }
-  .ps .after i { color: #8FB0FF; }
-  .ps .after b { color: #fff; }
-  @media (max-width: 900px) { .ps { grid-template-columns: 1fr; } .ps .col { padding: 24px; } }
 
   /* 料金 */
   .plans { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
@@ -440,8 +417,6 @@
   .kp { display: block; height: auto; pointer-events: none; }
   .kp-hero { position: absolute; z-index: 3; left: -48px; top: -72px; width: 112px; animation: kp-bob 4s var(--curve) infinite alternate; }
   @keyframes kp-bob { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-8px) rotate(2deg); } }
-  .ps .col { position: relative; }
-  .kp-corner { position: absolute; right: 16px; top: -40px; width: 88px; }
   .kp-wrap { position: relative; }
   .kp-side { position: absolute; left: -112px; top: 0; width: 104px; }
   .maker .av { overflow: hidden; }
@@ -450,11 +425,9 @@
   .kp-faq { width: 120px; margin-top: 32px; }
   .kp-apply { width: 96px; margin-bottom: 16px; }
   /* 紺の背景の上でも見えるよう、白い丸を敷く */
-  .ps .after .kp-corner, .kp-apply { background: var(--card); border-radius: 9999px; padding: 8px; box-shadow: 0 12px 24px -12px rgba(0, 0, 0, .4); }
-  .ps .after .kp-corner { width: 96px; top: -48px; }
+  .kp-apply { background: var(--card); border-radius: 9999px; padding: 8px; box-shadow: 0 12px 24px -12px rgba(0, 0, 0, .4); }
   @media (max-width: 900px) {
     .kp-hero { left: auto; right: 8px; top: -56px; width: 80px; }
-    .kp-corner { width: 72px; top: -32px; }
     .kp-side { position: static; width: 80px; margin: 0 auto 8px; }
     .kp-faq { display: none; }
     .kp-apply { width: 80px; }
@@ -476,6 +449,74 @@
   .contact-choice .contact-id { color: var(--muted); font-size: 12px; }
   .contact-choice .contact-note { font-size: 12px; color: var(--muted); }
   @media (max-width: 900px) { .contact-choice { padding: 24px 20px; } .contact-choice h3 { font-size: 21px; } }
+
+  /* ===== v2（B案）：背景のぼかし・粒子、ヒーローの奥行き、ベントーグリッド ===== */
+  .hero { position: relative; overflow: hidden; background-image: none; isolation: isolate; }
+  .hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 120%; z-index: -2;
+    background: radial-gradient(40% 50% at 78% 30%, rgba(76, 125, 255, .28), transparent 70%),
+                radial-gradient(35% 45% at 15% 10%, rgba(160, 140, 255, .18), transparent 70%),
+                radial-gradient(30% 40% at 60% 90%, rgba(80, 200, 220, .16), transparent 70%);
+    filter: blur(24px); }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .35; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.06 0 0 0 0 0.1 0 0 0 0 0.18 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .hero h1 { font-size: 60px; line-height: 1.3; letter-spacing: -0.02em; background: none; color: var(--ink); }
+  .hero .devices { perspective: 1600px; }
+  .hero .browser { transform: rotateY(-10deg) rotateX(4deg) scale(.92); transform-origin: left center; box-shadow: 0 60px 120px -50px rgba(15, 27, 45, .5); }
+  .hero .phone { width: 38%; right: -8px; bottom: -8px; transform: rotate(-5deg); box-shadow: 0 48px 80px -30px rgba(15, 27, 45, .65); }
+  .float { background: rgba(255, 255, 255, .78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-color: rgba(255, 255, 255, .9); }
+  @media (max-width: 900px) {
+    .hero h1 { font-size: 34px; line-height: 1.42; }
+    .hero .browser { transform: none; }
+    .hero .phone { width: 40%; right: 0; bottom: 8px; }
+  }
+
+  .bento-s { padding-top: 112px; }
+  .pains { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: -16px auto 40px; padding: 0; list-style: none; max-width: 880px; }
+  .pains li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px 6px 10px; border-radius: 9999px; background: var(--card); border: 1px solid var(--line); font-size: 14px; line-height: 20px; color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(106, 115, 132, .5); }
+  .pains li .ph { color: #A3ABBA; font-size: 16px; }
+  .bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(180px, auto); gap: 16px; }
+  .tile { position: relative; overflow: hidden; border-radius: 28px; background: var(--card); border: 1px solid var(--line); padding: 28px; display: flex; flex-direction: column; gap: 8px; transition: transform 400ms var(--curve), box-shadow 400ms var(--curve); }
+  .tile:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -32px rgba(15, 27, 45, .35); }
+  .tile h3 { font-size: 18px; line-height: 28px; margin-top: auto; }
+  .tile .t-tx { font-size: 14px; line-height: 24px; }
+  .t-lb { font-size: 13px; line-height: 20px; font-weight: 700; letter-spacing: .06em; }
+  .t-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--accent-soft); color: var(--accent); font-size: 22px; }
+  .t-big { font-size: 112px; line-height: 1; font-weight: 800; letter-spacing: -0.05em; margin: 8px 0 12px; }
+  .t-big small, .t-mid small { font-size: .32em; letter-spacing: 0; margin-left: 6px; }
+  .t-mid { font-size: 64px; line-height: 1; font-weight: 800; letter-spacing: -0.04em; color: var(--accent); flex: none; }
+  .t-zero { grid-column: span 2; grid-row: span 2; background: var(--deep); border-color: var(--deep); color: #C9D2E3; padding: 40px; }
+  .t-zero .t-lb { color: #8FB0FF; }
+  .t-zero .t-big { font-size: 200px; color: #fff; margin-top: auto; }
+  .t-zero .t-big small { color: #8FB0FF; }
+  .t-zero .t-tx { font-size: 16px; line-height: 28px; max-width: 360px; }
+  .t-kp { position: absolute; right: 24px; top: 24px; width: 120px; height: auto; background: var(--card); border-radius: 9999px; padding: 10px; transform: rotate(6deg); }
+  .t-camp { grid-column: span 2; background: linear-gradient(135deg, #2447B8, #3D6BFF); border: 0; color: rgba(255, 255, 255, .9); }
+  .t-camp .t-lb { align-self: flex-start; color: var(--accent); background: #fff; padding: 4px 12px; border-radius: 9999px; font-size: 12px; line-height: 16px; }
+  .t-camp .t-big { font-size: 72px; color: #fff; margin: auto 0 4px; }
+  .t-wide { grid-column: span 2; flex-direction: row; align-items: center; gap: 20px; }
+  .t-wide h3, .t-body h3 { margin-top: 0; }
+  .t-body { margin-top: auto; display: grid; gap: 8px; }
+  .t-soft { background: var(--accent-soft); border-color: transparent; }
+  @media (max-width: 900px) {
+    .bento-s { padding-top: 72px; }
+    .pains { margin: -8px auto 32px; }
+    .pains li { font-size: 13px; }
+    .bento { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; gap: 10px; }
+    .tile { border-radius: 22px; padding: 20px; }
+    .t-zero, .t-camp, .t-wide { grid-column: span 2; }
+    .t-zero { grid-row: auto; padding: 28px 24px; }
+    .t-zero .t-big { font-size: 128px; margin-top: 24px; }
+    .t-kp { width: 84px; right: 16px; top: 16px; }
+    .t-camp .t-big { font-size: 56px; margin-top: 16px; }
+    .tile h3 { font-size: 16px; line-height: 24px; margin-top: 12px; }
+    .t-wide h3 { margin-top: 0; }
+    .t-mid { font-size: 48px; }
+  }
+  @media (max-width: 520px) {
+    .tile:not(.t-zero):not(.t-camp) { grid-column: span 2; flex-direction: row; align-items: center; gap: 16px; }
+    .t-ic { flex: none; }
+    .t-body { margin-top: 0; gap: 4px; }
+  }
 </style>
 </head>
 <body>
@@ -545,41 +586,48 @@
     </div>
   </section>
 
-  <!-- 2. 約束の帯 -->
-  <div class="stats rv">
-    <ul class="wrap">
-      <li><b class="num">0<small>円</small></b><span>ホームページの制作費</span></li>
-      <li><b class="num">0<small>円</small></b><span>ご契約までの費用</span></li>
-      <li><b class="num">7,800<small>円</small></b><span>月額・キャンペーン価格（公開月から12か月間／通常 月9,800円・税込）</span></li>
-      <li><b class="num">6<small>か月〜</small></b><span>最低契約期間（サイト公開月から数えます）。以降はいつでも解約できます</span></li>
-    </ul>
-  </div>
-
-  <!-- 4. 悩み → 解決 -->
-  <section class="s">
+  <!-- 2. 約束（ベントーグリッド） -->
+  <section class="s bento-s" id="promise">
     <div class="wrap">
       <div class="sh c rv"><span class="lb">こんな理由で、後回しにしていませんか</span><h2>ホームページの<br><span class="nw">「高い・面倒・<span class="nw2">分からない」を、</span></span><br>ぜんぶ引き受けます。</h2></div>
-      <div class="ps rv">
-        <div class="col before">
-          <img class="kp kp-corner" src="logo/kawasemi-geo/komatta.svg" width="200" height="200" alt="" aria-hidden="true" loading="lazy">
-          <h3>よくあるお悩み</h3>
-          <ul>
-            <li><i class="ph" aria-hidden="true"><svg><use href="#i-x-circle"/></svg></i>制作会社に頼むと、数十万円かかると聞いた</li>
-            <li><i class="ph" aria-hidden="true"><svg><use href="#i-x-circle"/></svg></i>本業が忙しくて、打ち合わせや原稿を用意する時間がない</li>
-            <li><i class="ph" aria-hidden="true"><svg><use href="#i-x-circle"/></svg></i>Instagramはやっているが、サービス内容・実績・料金の目安をまとめて見せる場所がない</li>
-            <li><i class="ph" aria-hidden="true"><svg><use href="#i-x-circle"/></svg></i>作っても、更新できずに放置してしまいそう</li>
-          </ul>
-        </div>
-        <div class="col after">
-          <img class="kp kp-corner" src="logo/kawasemi-geo/banzai.svg" width="200" height="200" alt="" aria-hidden="true" loading="lazy">
-          <h3>Kura Works なら</h3>
-          <ul>
-            <li><i class="ph" aria-hidden="true"><svg><use href="#i-check-circle"/></svg></i><span><b>制作費0円。</b>月9,800円から（キャンペーン中は公開月から12か月間7,800円）始められます</span></li>
-            <li><i class="ph" aria-hidden="true"><svg><use href="#i-check-circle"/></svg></i><span><b>原稿は不要です。</b>こちらで先に作ってお見せします</span></li>
-            <li><i class="ph" aria-hidden="true"><svg><use href="#i-check-circle"/></svg></i><span><b>サービス内容・実績・問い合わせ先を、</b>1ページにまとめます</span></li>
-            <li><i class="ph" aria-hidden="true"><svg><use href="#i-check-circle"/></svg></i><span><b>更新はDMで連絡するだけ。</b>変更はこちらで反映します（ライトは月5回まで）</span></li>
-          </ul>
-        </div>
+      <ul class="pains rv" aria-label="よくあるお悩み">
+        <li><i class="ph" aria-hidden="true"><svg><use href="#i-x-circle"/></svg></i>制作会社だと数十万円かかる</li>
+        <li><i class="ph" aria-hidden="true"><svg><use href="#i-x-circle"/></svg></i>原稿を用意する時間がない</li>
+        <li><i class="ph" aria-hidden="true"><svg><use href="#i-x-circle"/></svg></i>まとめて見せる場所がない</li>
+        <li><i class="ph" aria-hidden="true"><svg><use href="#i-x-circle"/></svg></i>作っても更新できずに放置しそう</li>
+      </ul>
+      <div class="bento">
+        <article class="tile t-zero rv">
+          <span class="t-lb">制作費</span>
+          <p class="t-big num">0<small>円</small></p>
+          <p class="t-tx">ホームページを作る費用はいただきません。かかるのは、公開後の月々の運営費だけです。</p>
+          <img class="t-kp" src="logo/kawasemi-geo/banzai.svg" width="200" height="200" alt="" aria-hidden="true" loading="lazy">
+        </article>
+        <article class="tile t-camp rv">
+          <span class="t-lb">サービス開始キャンペーン</span>
+          <p class="t-big num">月<span class="count" data-to="7800">7,800</span><small>円</small></p>
+          <p class="t-tx">12月31日までのご相談で、公開月から12か月間。通常は月額9,800円（税込）です。</p>
+        </article>
+        <article class="tile rv">
+          <span class="t-ic"><i class="ph" aria-hidden="true"><svg><use href="#i-file-text"/></svg></i></span>
+          <div class="t-body"><h3>原稿は不要です</h3>
+          <p class="t-tx">InstagramやGoogleマップの情報をもとに、こちらで先に作ってお見せします。</p></div>
+        </article>
+        <article class="tile rv">
+          <span class="t-ic"><i class="ph" aria-hidden="true"><svg><use href="#i-chat-text"/></svg></i></span>
+          <div class="t-body"><h3>更新はDMで連絡するだけ</h3>
+          <p class="t-tx">変更はこちらで反映します（ライトは月5回まで）。</p></div>
+        </article>
+        <article class="tile t-wide rv">
+          <span class="t-ic"><i class="ph" aria-hidden="true"><svg><use href="#i-check-circle"/></svg></i></span>
+          <div><h3>ご契約まで、費用0円</h3>
+          <p class="t-tx">サンプルを見て、合わなければこの時点でお断りいただいて大丈夫です。</p></div>
+        </article>
+        <article class="tile t-wide t-soft rv">
+          <p class="t-mid num">6<small>か月〜</small></p>
+          <div><h3>最低契約期間</h3>
+          <p class="t-tx">サイト公開月から数えます。以降はいつでも解約できます。</p></div>
+        </article>
       </div>
     </div>
   </section>
@@ -785,7 +833,13 @@
   var sio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; navLinks.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); }); }); }, { rootMargin: '-45% 0px -50% 0px' });
   ['flow', 'price', 'about', 'faq'].forEach(function (id) { sio.observe(document.getElementById(id)); });
 
-
+  // キャンペーン価格を数え上げる（動きを減らす設定では行わない）
+  var cnt = document.querySelector('.count');
+  if (cnt && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var to = +cnt.dataset.to; cnt.textContent = '0';
+    new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (!e.isIntersecting) return; o.disconnect(); var t0 = performance.now();
+      (function step(t) { var p = Math.min(1, (t - t0) / 1200), v = Math.round(to * (1 - Math.pow(1 - p, 3))); cnt.textContent = v.toLocaleString('ja-JP'); if (p < 1) requestAnimationFrame(step); })(t0); }); }, { threshold: .5 }).observe(cnt);
+  }
 })();
 </script>
 </body>
