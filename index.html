@@ -367,10 +367,6 @@
   .maker h3 { font-size: 24px; line-height: 32px; }
   .maker .role { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--accent); font-weight: 700; }
   .maker p { margin-top: 16px; }
-  .pledge { margin: 24px 0 0; padding: 24px 0 0; list-style: none; display: grid; gap: 12px; border-top: 1px solid var(--line); }
-  .pledge .ph-t { font-size: 14px; line-height: 20px; font-weight: 700; color: var(--ink); letter-spacing: .08em; }
-  .pledge li:not(.ph-t) { display: grid; grid-template-columns: 24px 1fr; gap: 8px; font-size: 15px; line-height: 24px; }
-  .pledge li i { color: var(--accent); font-size: 20px; line-height: 24px; }
   @media (max-width: 900px) { .maker { grid-template-columns: 1fr; gap: 24px; padding: 32px 24px; justify-items: start; } .maker .av { width: 96px; height: 96px; font-size: 48px; } }
 
   /* よくある質問 */
@@ -429,7 +425,7 @@
   }
   @media (prefers-reduced-motion: reduce) { .kp-hero { animation: none; } }
 
-  /* フッターの波線 */
+  /* 湘南らしさ（控えめ）：フッターの江の島 */
   footer { position: relative; }
   .enoshima { display: block; width: min(400px, 100%); height: auto; margin: 0 auto 24px; }
   .nw { white-space: nowrap; }
@@ -735,15 +731,6 @@
           <h3>矢倉</h3>
           <p class="role">藤沢市在住・現役エンジニア兼デザイナー</p>
           <p>Kura Worksは、個人で運営しているホームページ制作サービスです。ご相談から制作まで、同じ一人が担当します。まず御社専用のサンプルを無料で作り、見て納得していただけた場合だけお願いする形にしています。12月31日までにご相談のうえ、ご契約いただいた会社は公開月から12か月間 月額7,800円でお受けします。</p>
-          <p>普段はエンジニアとして、業務システムの開発に携わっています。その技術を、中小企業・小規模事業者のために使いたくて始めたサービスです。</p>
-          <p>営業担当も事務所もないので、制作費をいただかずに続けられます。無理のない費用で、中小企業や小さなお店もホームページを持てるようにしたいと考えています。</p>
-          <ul class="pledge">
-            <li class="ph-t">お約束</li>
-            <li><i class="ph" aria-hidden="true"><svg><use href="#i-check-circle"/></svg></i>ご契約まで、費用は一切いただきません</li>
-            <li><i class="ph" aria-hidden="true"><svg><use href="#i-check-circle"/></svg></i>サンプルを見てお断りいただいた場合、それ以降こちらからご連絡しません</li>
-            <li><i class="ph" aria-hidden="true"><svg><use href="#i-check-circle"/></svg></i>お断りいただいた場合、作ったサンプルは削除します</li>
-            <li><i class="ph" aria-hidden="true"><svg><use href="#i-check-circle"/></svg></i>サンプルは専用のURLでお見せします。会社名が分かる形で、了承なく紹介・掲載しません</li>
-          </ul>
         </div>
       </div>
     </div>
@@ -794,7 +781,7 @@
 </main>
 
 <footer>
-  <svg class="enoshima" viewBox="0 0 400 48" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M0 40q25-8 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0" fill="none" stroke="#4C7DFF" stroke-width="1.5" opacity=".5"/></svg>
+  <svg class="enoshima" viewBox="0 0 400 48" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M0 40q25-8 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0" fill="none" stroke="#4C7DFF" stroke-width="1.5" opacity=".5"/><path d="M168 40q14-30 30-18 8-12 16 2 14 0 14 16" fill="none" stroke="#2447B8" stroke-width="1.8" stroke-linejoin="round"/><path d="M196 24V10" stroke="#2447B8" stroke-width="1.8" stroke-linecap="round"/><rect x="192.5" y="5" width="7" height="5" rx="1.5" fill="none" stroke="#2447B8" stroke-width="1.6"/></svg>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Kura Works トップへ"><img class="mk" src="logo/mark.svg" alt="" width="32" height="32"><span class="wm">Kura<b>Works</b></span></a>
     <span>現役エンジニア兼デザイナー 矢倉</span>
