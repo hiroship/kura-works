@@ -423,7 +423,106 @@
     .kp-hero { left: auto; right: 8px; top: -56px; width: 80px; }
     .kp-apply { width: 80px; }
   }
-  @media (prefers-reduced-motion: reduce) { .kp-hero { animation: none; } }
+  /* セクションごとのカワセミ（控えめに） */
+  .pains-w { display: flex; align-items: center; gap: 16px; }
+  .kp-pains { flex: none; width: 88px; }
+  .center-cta { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .kp-point { flex: none; width: 80px; }
+  .campaign { position: relative; padding-right: 136px; }
+  .kp-camp { position: absolute; right: 24px; top: 50%; margin-top: -52px; width: 104px; background: #fff; border-radius: 9999px; padding: 8px; box-shadow: 0 12px 24px -12px rgba(0, 0, 0, .4); animation: kp-bob 4s var(--curve) infinite alternate; }
+  .sh-kp { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; max-width: 960px; }
+  .sh-kp .sh { flex: 1 1 auto; }
+  .kp-ai { flex: none; width: 128px; margin-bottom: 40px; }
+  .kp-faq { width: 112px; margin-top: 32px; }
+  @media (max-width: 900px) {
+    .kp-pains { width: 64px; }
+    .kp-point { width: 56px; }
+    .campaign { padding-right: 24px; padding-top: 32px; }
+    .kp-camp { width: 72px; top: -28px; margin-top: 0; right: 12px; padding: 6px; }
+    .sh-kp { gap: 12px; }
+    .kp-ai { width: 72px; margin-bottom: 32px; }
+    .faq-wrap .sh { position: relative; top: 0; padding-right: 88px; }
+    .kp-faq { position: absolute; right: 0; bottom: 0; width: 72px; margin: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .kp-hero, .kp-camp { animation: none; } }
+  /* ===== 動き（読み込み時・スクロール・ボタン） ===== */
+  .hero h1 .hl { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+  .hero h1 .hl > span { display: block; }
+  @keyframes up-in { from { opacity: 0; transform: translateY(24px); } }
+  @keyframes line-in { from { transform: translateY(110%); } }
+  @keyframes pop-in { 0% { opacity: 0; transform: translateY(12px) scale(.9); } 60% { opacity: 1; transform: translateY(-2px) scale(1.02); } }
+  @keyframes slide-in { from { opacity: 0; transform: translateX(32px); } }
+  @keyframes drop-in { 0% { opacity: 0; transform: translateY(-24px) rotate(-12deg); } 60% { opacity: 1; transform: translateY(4px) rotate(4deg); } }
+  .js .hero .kicker, .js .hero .who { animation: up-in 700ms var(--curve) both; }
+  .js .hero .who { animation-delay: 80ms; }
+  .js .hero h1 .hl > span { animation: line-in 900ms var(--curve) both 160ms; }
+  .js .hero h1 .hl + .hl > span { animation-delay: 280ms; }
+  .js .hero .sub { animation: up-in 700ms var(--curve) both 480ms; }
+  .js .hero .acts { animation: up-in 700ms var(--curve) both 580ms; }
+  .js .hero .checks { animation: up-in 700ms var(--curve) both 680ms; }
+  .js .hero .browser { animation: up-in 900ms var(--curve) both 300ms; }
+  .js .hero .phone { animation: slide-in 900ms var(--curve) both 600ms; }
+  .js .hero .float.f2 { animation: pop-in 700ms var(--curve) both 900ms; }
+  .js .hero .float.f1 { animation: pop-in 700ms var(--curve) both 1050ms; }
+  .js .hero .mock-note { animation: up-in 700ms var(--curve) both 1100ms; }
+  .js .hero .kp-hero { animation: drop-in 800ms var(--curve) backwards 1200ms, kp-bob 4s var(--curve) 2s infinite alternate; }
+
+  /* 流れ：番号を線でつなぎ、順に色がつく */
+  .flow .n { position: relative; z-index: 2; }
+  .flow li::after { content: ""; position: absolute; z-index: 1; left: 64px; top: 51px; width: calc(100% - 24px); height: 2px; background: var(--accent); transform-origin: left center; }
+  .flow li:last-child::after { display: none; }
+  @media (max-width: 900px) {
+    .flow li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 16px; align-items: start; }
+    .flow li > :not(.n) { grid-column: 2; }
+    .flow li .free { justify-self: start; }
+    .flow .n { grid-row: 1 / span 3; margin-bottom: 0; }
+    .flow li::after { left: 43px; top: 64px; width: 2px; height: calc(100% - 32px); transform-origin: center top; }
+  }
+  .js .flow .n { background: var(--accent-soft); color: var(--accent); transition: background-color 400ms var(--curve), color 400ms var(--curve), transform 400ms var(--curve); }
+  .js .flow li::after { transform: scaleX(0); transition: transform 500ms var(--curve); }
+  .js .flow.in .n { background: var(--accent); color: #fff; }
+  .js .flow.in li::after { transform: none; }
+  .js .flow.in li:nth-child(1) .n { transition-delay: 300ms; }
+  .js .flow.in li:nth-child(1)::after { transition-delay: 450ms; }
+  .js .flow.in li:nth-child(2) .n { transition-delay: 850ms; }
+  .js .flow.in li:nth-child(2)::after { transition-delay: 1000ms; }
+  .js .flow.in li:nth-child(3) .n { transition-delay: 1400ms; }
+  .js .flow.in li:nth-child(3)::after { transition-delay: 1550ms; }
+  .js .flow.in li:nth-child(4) .n { transition-delay: 1950ms; }
+  @media (max-width: 900px) { .js .flow li::after { transform: scaleY(0); } .js .flow.in li::after { transform: none; } }
+
+  /* カワセミ：画面に入ったら、ポーズに合わせて一度だけ動く */
+  @keyframes kp-shake { 0% { opacity: 0; transform: scale(.7); } 25% { opacity: 1; transform: scale(1); } 40% { transform: rotate(-8deg); } 55% { transform: rotate(7deg); } 70% { transform: rotate(-4deg); } 85% { transform: rotate(2deg); } }
+  @keyframes kp-poke { 0% { opacity: 0; transform: translateX(-16px); } 30% { opacity: 1; transform: none; } 45% { transform: translateX(8px); } 60% { transform: none; } 75% { transform: translateX(8px); } }
+  @keyframes kp-jump { 0% { opacity: 0; transform: scale(.7); } 20% { opacity: 1; transform: scale(1); } 35% { transform: translateY(4px) scaleY(.92); } 55% { transform: translateY(-18px); } 75% { transform: translateY(2px) scaleY(.96); } }
+  @keyframes kp-spin { 0% { opacity: 0; transform: scale(.6) rotate(-20deg); } 60% { opacity: 1; transform: scale(1.06) rotate(4deg); } }
+  @keyframes kp-tilt { 0% { opacity: 0; transform: translateY(12px); } 30% { opacity: 1; transform: none; } 50% { transform: rotate(-10deg); } 75% { transform: rotate(-10deg); } }
+  @keyframes kp-bow { 0% { opacity: 0; transform: translateY(12px); } 30% { opacity: 1; transform: none; } 50% { transform: translateY(6px) scaleY(.94); } 70% { transform: translateY(6px) scaleY(.94); } }
+  .js .kp-react { opacity: 0; }
+  .js .kp-react.on { opacity: 1; }
+  .js .kp-pains.on { animation: kp-shake 1100ms var(--curve) both; }
+  .js .kp-point.on { animation: kp-poke 1400ms var(--curve) both; }
+  .js .kp-camp.on { animation: kp-jump 1000ms var(--curve) both, kp-bob 4s var(--curve) 1.2s infinite alternate; }
+  .js .kp-ai.on { animation: kp-spin 800ms var(--curve) both; }
+  .js .kp-faq.on { animation: kp-tilt 1800ms var(--curve) both; }
+  .js .kp-apply.on { animation: kp-bow 1600ms var(--curve) both; }
+
+  /* ボタン：光が走り、矢印がくぐり抜ける */
+  .btn { position: relative; overflow: hidden; isolation: isolate; }
+  .btn::after { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .28), transparent); transform: skewX(-20deg); pointer-events: none; }
+  .btn:hover::after { left: 130%; transition: left 700ms var(--curve); }
+  .btn .arr { overflow: hidden; }
+  @keyframes arr-through { 0% { transform: none; } 45% { transform: translateX(150%); } 46% { transform: translateX(-150%); } 100% { transform: none; } }
+  .btn:hover .arr i { animation: arr-through 600ms var(--curve); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .hero *, .js .kp-react, .js .kp-react.on { animation: none !important; }
+    .js .kp-react { opacity: 1; }
+    .js .flow .n, .js .flow li::after { transition: none !important; }
+    .btn::after { display: none; }
+    .btn:hover .arr i { animation: none; }
+  }
+
 
   /* 湘南らしさ（控えめ）：フッターの江の島 */
   footer { position: relative; }
@@ -555,7 +654,7 @@
       <div>
         <span class="kicker"><b>期間限定キャンペーン</b><span>12月31日までのご相談で、<span class="nw2">12か月間 月額7,800円</span></span></span>
         <p class="who">全国の中小企業・小規模事業者さまへ</p>
-        <h1>ホームページ、<span class="zero">制作費0円</span>。<br>まず無料で作って、お見せします。</h1>
+        <h1><span class="hl"><span>ホームページ、<span class="zero">制作費0円</span>。</span></span><span class="hl"><span>まず無料で作って、お見せします。</span></span></h1>
         <p class="sub">現役エンジニア兼デザイナーが、中小企業・小規模事業者さまのホームページを作ります。全国どこからでも、InstagramのDMでご相談いただけます。InstagramやGoogleマップの情報をもとに、御社専用のサンプルを先にお作りします。頼むかどうかは、見てから決めてください。公開する場合のみ月額9,800円（税込）〜。</p>
         <div class="acts">
           <a class="btn" href="#apply">無料でサンプルを頼む<span class="arr"><i class="ph" aria-hidden="true"><svg><use href="#i-arrow-right"/></svg></i></span></a>
@@ -567,7 +666,7 @@
           <p class="proof"><i class="ph" aria-hidden="true"><svg><use href="#i-check-circle"/></svg></i>見てからお断りいただいても大丈夫です</p>
         </div>
       </div>
-      <div class="devices rv" role="img" aria-label="作るホームページのイメージ（架空の会社のサイトを、パソコンとスマホで表示した見本）">
+      <div class="devices" role="img" aria-label="作るホームページのイメージ（架空の会社のサイトを、パソコンとスマホで表示した見本）">
         <img class="kp kp-hero" src="logo/kawasemi-geo/tewofuru.svg" width="200" height="200" alt="" aria-hidden="true">
         <div class="browser">
           <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>aozora.example.jp</span></div>
@@ -595,12 +694,14 @@
     <div class="wrap">
       <div class="b-head">
       <div class="sh rv"><span class="lb">こんな理由で、後回しにしていませんか</span><h2>ホームページの<br><span class="nw">「高い・面倒・<span class="nw2">分からない」を、</span></span><br>ぜんぶ引き受けます。</h2></div>
-      <ul class="pains rv" aria-label="よくあるお悩み">
+      <div class="pains-w rv"><img class="kp kp-pains kp-react" src="logo/kawasemi-geo/komatta.svg" width="200" height="200" alt="" aria-hidden="true" loading="lazy">
+      <ul class="pains" aria-label="よくあるお悩み">
         <li><i class="ph" aria-hidden="true"><svg><use href="#i-x-circle"/></svg></i>制作会社だと数十万円かかる</li>
         <li><i class="ph" aria-hidden="true"><svg><use href="#i-x-circle"/></svg></i>原稿を用意する時間がない</li>
         <li><i class="ph" aria-hidden="true"><svg><use href="#i-x-circle"/></svg></i>まとめて見せる場所がない</li>
         <li><i class="ph" aria-hidden="true"><svg><use href="#i-x-circle"/></svg></i>作っても更新できずに放置しそう</li>
       </ul>
+      </div>
       </div>
       <div class="bento">
         <article class="tile t-zero rv">
@@ -642,7 +743,7 @@
         <li><span class="n">3</span><h3>見て、決める</h3><p>サンプルを見て、合わなければこの時点でお断りいただいて大丈夫です。進める場合は、写真・文章・載せる内容をご相談しながら仕上げます。ここまで費用はかかりません。</p><span class="free">無料</span></li>
         <li><span class="n">4</span><h3>公開・運営スタート</h3><p>ご契約のあとに公開します。公開後の更新は、DMで連絡するだけ。こちらで反映します。</p></li>
       </ol>
-      <div class="center-cta rv"><a class="btn" href="#apply">無料でサンプルを頼む<span class="arr"><i class="ph" aria-hidden="true"><svg><use href="#i-arrow-right"/></svg></i></span></a></div>
+      <div class="center-cta rv"><img class="kp kp-point kp-react" src="logo/kawasemi-geo/yubisashi.svg" width="200" height="200" alt="" aria-hidden="true" loading="lazy"><a class="btn" href="#apply">無料でサンプルを頼む<span class="arr"><i class="ph" aria-hidden="true"><svg><use href="#i-arrow-right"/></svg></i></span></a></div>
     </div>
   </section>
 
@@ -651,6 +752,7 @@
     <div class="wrap">
       <div class="sh rv"><span class="lb">料金（税込）</span><h2>制作費0円。<br>かかるのは月々の運営費だけです。</h2></div>
       <div class="campaign rv">
+        <img class="kp kp-camp kp-react" src="logo/kawasemi-geo/banzai.svg" width="200" height="200" alt="" aria-hidden="true" loading="lazy">
         <span class="tag">期間限定キャンペーン</span>
         <p class="c-ttl">ライトプラン <s>月額9,800円</s> → 月額 <b>7,800円</b>（税込）</p>
         <p>2026年12月31日までにInstagramのDMでご相談いただき、ご契約に進まれた会社が対象です。サイト公開月から12か月間この料金で、12か月で24,000円お得になります。13か月目からは通常料金（月額9,800円）に戻ります。</p>
@@ -711,7 +813,7 @@
   <!-- 6. AIコンサル（縮小） -->
   <section class="s b2" id="ai">
     <div class="wrap">
-      <div class="sh rv"><span class="lb">スタンダードプランの AIコンサル</span><h2>仕事の手間も、<br>減らしたい方へ。</h2><p>仕事の流れをお聞きして、「ここはAIに任せられる」という所を一緒に考え、使い方までお手伝いします。</p></div>
+      <div class="sh-kp"><div class="sh rv"><span class="lb">スタンダードプランの AIコンサル</span><h2>仕事の手間も、<br>減らしたい方へ。</h2><p>仕事の流れをお聞きして、「ここはAIに任せられる」という所を一緒に考え、使い方までお手伝いします。</p></div><img class="kp kp-ai kp-react" src="logo/kawasemi-geo/ai.svg" width="200" height="200" alt="" aria-hidden="true" loading="lazy"></div>
       <ul class="ai-list rv">
         <li><i class="ph" aria-hidden="true"><svg><use href="#i-file-text"/></svg></i>見積書・請求書のひな形づくり</li>
         <li><i class="ph" aria-hidden="true"><svg><use href="#i-chat-text"/></svg></i>お客様への返信文の下書き</li>
@@ -739,7 +841,7 @@
   <!-- 8. よくある質問 -->
   <section class="s b2" id="faq">
     <div class="wrap faq-wrap">
-      <div class="sh rv"><span class="lb">よくある質問</span><h2>ご契約の前に、<br>気になること</h2><p>ほかに気になることは、InstagramのDMからお気軽にどうぞ。</p></div>
+      <div class="sh rv"><span class="lb">よくある質問</span><h2>ご契約の前に、<br>気になること</h2><p>ほかに気になることは、InstagramのDMからお気軽にどうぞ。</p><img class="kp kp-faq kp-react" src="logo/kawasemi-geo/kangaeru.svg" width="200" height="200" alt="" aria-hidden="true" loading="lazy"></div>
       <dl class="faq rv">
         <div><dt><span>Q</span>本当に制作費は0円ですか。</dt><dd>はい。ホームページを作る費用はいただきません。かかるのは公開後の月々の運営費（ライト月9,800円、スタンダード月29,800円、税込）だけです。月額はサイト公開月から発生します。ご契約から公開までの間は費用はかかりません。</dd></div>
         <div><dt><span>Q</span>サンプルを頼んだら、断りにくくなりませんか。</dt><dd>サンプル作成は無料で、見ていただいたうえでお断りいただいてもかまいません。「今回は見送ります」とひと言いただければ、それ以降こちらからご連絡しません。ご契約いただくまで、費用は一切かかりません。</dd></div>
@@ -758,7 +860,7 @@
     <div class="wrap">
       <div class="cta-box rv">
         <div>
-          <img class="kp kp-apply" src="logo/kawasemi-geo/ojigi.svg" width="200" height="200" alt="" aria-hidden="true" loading="lazy">
+          <img class="kp kp-apply kp-react" src="logo/kawasemi-geo/ojigi.svg" width="200" height="200" alt="" aria-hidden="true" loading="lazy">
           <h2>まずは無料で、<br>御社のホームページを<br>作らせてください。</h2>
           <p class="lead">見てから決めていただく形です。</p>
           <ul>
@@ -810,6 +912,10 @@
   // スクロールで現れる（1回だけ）
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -10% 0px' });
   document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
+
+  // カワセミ：画面に入ったら一度だけ動く
+  var kio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); kio.unobserve(e.target); } }); }, { rootMargin: '0px 0px -15% 0px' });
+  document.querySelectorAll('.kp-react').forEach(function (el) { kio.observe(el); });
 
   // ナビ：上の帯を過ぎたら上に寄せる。今見ている場所を表示。スマホの申し込みバー
   var nav = document.getElementById('nav'), mbar = document.getElementById('mbar');
