@@ -1,0 +1,15 @@
+{
+  // お問い合わせフォームのメール送信用 Worker。
+  // 受信アドレスは秘密の値 TO_ADDRESS として Cloudflare 側に登録する（このファイルには書かない）。
+  "name": "kura-works-mailer",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "www.kura-works.net/api/contact", "zone_name": "kura-works.net" }
+  ],
+  "send_email": [
+    { "name": "EMAIL" }
+  ],
+  "observability": { "enabled": true }
+}
