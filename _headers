@@ -1,0 +1,7 @@
+# メール送信用 Worker のソースは検索に出さない
+/mailer/*
+  X-Robots-Tag: noindex
+
+# 予備の URL（kura-works.pages.dev）は検索に出さず、www.kura-works.net に一本化する
+https://kura-works.pages.dev/*
+  X-Robots-Tag: noindex
