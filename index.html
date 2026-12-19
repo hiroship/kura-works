@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>湘南の職人さん・工務店のホームページ制作｜制作費0円・藤沢｜Kura Works</title>
-<meta name="description" content="藤沢・茅ヶ崎・鎌倉など湘南の塗装・造園・工務店・リフォームの職人さんのホームページを、制作費0円で作ります。先に無料でサンプルを作ってお見せするので、見てから決められます。お申し込みはフォームから。キャンペーン中は月額7,800円（通常9,800円・税込）。">
-<meta property="og:title" content="湘南の職人さん・工務店のホームページ制作｜制作費0円・藤沢｜Kura Works">
+<title>藤沢・湘南のホームページ制作｜制作費0円｜Kura Works</title>
+<meta name="description" content="藤沢・茅ヶ崎・鎌倉など、湘南のお店や会社のホームページを制作費0円で作ります。先に無料でサンプルを作ってお見せするので、見てから決められます。お申し込みはフォームから。キャンペーン中は月額7,800円（通常9,800円・税込）。">
+<meta property="og:title" content="藤沢・湘南のホームページ制作｜制作費0円｜Kura Works">
 <meta property="og:description" content="まず無料でサンプルを作ってお見せします。キャンペーン中は公開月から12か月間 月額7,800円（通常9,800円）。">
 <link rel="canonical" href="https://www.kura-works.net/">
 <meta property="og:url" content="https://www.kura-works.net/">
@@ -37,7 +37,7 @@
    "@id": "https://www.kura-works.net/#org",
    "name": "Kura Works",
    "url": "https://www.kura-works.net/",
-   "description": "エンジニア兼デザイナーが、藤沢・茅ヶ崎・鎌倉など湘南の塗装・造園・工務店・リフォームの職人さんのホームページを制作費0円・月額制で作るサービス。",
+   "description": "藤沢市在住のエンジニア兼デザイナーが、藤沢・茅ヶ崎・鎌倉など湘南のお店や会社のホームページを、制作費0円・月額制で作るサービス。",
    "logo": "https://www.kura-works.net/logo/icon-1080.png",
    "image": "https://www.kura-works.net/og.png",
    "address": {
@@ -885,6 +885,7 @@
           <h3>矢倉</h3>
           <p class="role">藤沢市在住・エンジニア兼デザイナー</p>
           <p>Kura Worksは、個人で運営しているホームページ制作サービスです。ご相談から制作まで、同じ一人が担当します。まず御社専用のサンプルを無料で作り、見て納得していただけた場合だけお願いする形にしています。藤沢に住んでいるので、必要なら直接お会いしてご相談することもできます。</p>
+          <p><b>対応地域</b>　藤沢市・茅ヶ崎市・鎌倉市など湘南エリア。ほかの地域の方も、フォームからご相談いただけます。</p>
         </div>
       </div>
     </div>
@@ -990,7 +991,7 @@
   <svg class="enoshima" viewBox="0 0 400 48" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M0 40q25-8 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0" fill="none" stroke="#4C7DFF" stroke-width="1.5" opacity=".5"/><path d="M168 40q14-30 30-18 8-12 16 2 14 0 14 16" fill="none" stroke="#2447B8" stroke-width="1.8" stroke-linejoin="round"/><path d="M196 24V10" stroke="#2447B8" stroke-width="1.8" stroke-linecap="round"/><rect x="192.5" y="5" width="7" height="5" rx="1.5" fill="none" stroke="#2447B8" stroke-width="1.6"/></svg>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Kura Works トップへ"><img class="mk" src="logo/mark.svg" alt="" width="32" height="32"><span class="wm">Kura<b>Works</b></span></a>
-    <span>エンジニア兼デザイナー 矢倉</span>
+    <span>神奈川県藤沢市のホームページ制作　エンジニア兼デザイナー 矢倉</span>
     <a class="tlink" href="https://www.instagram.com/hiroshi_5151/" target="_blank" rel="noopener noreferrer">Instagram</a>
     <a class="tlink" href="/privacy/">プライバシーポリシー</a>
     <span>© 2026 Kura Works</span>
@@ -1064,8 +1065,9 @@ if (META_PIXEL_ID) {
       if (missing.length) { statusEl.textContent = missing.join('・') + 'をご確認ください。'; first.focus(); return; }
       var data = {};
       ['kind', 'company', 'name', 'email', 'tel', 'area', 'url', 'message', 'website'].forEach(function (k) { data[k] = (form.elements[k].value || '').trim(); });
-      // 広告から来た人の申し込みは、届くメールで分かるように印を付ける（広告のURLに ?utm_source=meta を付ける）
-      if (new URLSearchParams(location.search).get('utm_source') === 'meta') data.message = '［Meta広告から］\n' + data.message;
+      // どこから来た申し込みか、届くメールで分かるように印を付ける（広告のURLは ?utm_source=meta、Googleビジネスプロフィールは ?utm_source=gbp）
+      var from = { meta: '［Meta広告から］', gbp: '［Googleマップ・検索のプロフィールから］' }[new URLSearchParams(location.search).get('utm_source')];
+      if (from) data.message = from + '\n' + data.message;
       sendBtn.disabled = true;
       fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || 'send'); }); })
